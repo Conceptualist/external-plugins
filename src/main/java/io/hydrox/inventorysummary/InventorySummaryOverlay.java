@@ -99,6 +99,11 @@ class InventorySummaryOverlay extends OverlayPanel
 	@Override
 	public Dimension render(Graphics2D graphics)
 	{
+		if ((client.getVarcIntValue(VarClientID.TOPLEVEL_PANEL) == 3 || client.getWidget(InterfaceID.Bankmain.UNIVERSE) != null))
+        {
+            return null;
+        }
+		
 		inventoryComponent.getChildren().clear();
 
 		if (images.size() == 0)
